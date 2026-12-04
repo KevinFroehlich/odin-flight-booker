@@ -1,0 +1,16 @@
+<h1>Fill in your Booking Information:</h1>
+<%= form_with model:@booking do |form| %>
+    <%= form.hidden_field :flight_id, value: @booking.flight_id %>
+    <%= form.fields_for :booking_passengers do |bp_form| %>
+        <%= bp_form.fields_for :passenger do |passenger_form| %>
+            <li>
+                <%= passenger_form.label :name %>
+                <%= passenger_form.text_field :name %>
+
+                <%= passenger_form.label :email %>
+                <%= passenger_form.text_field :email %>
+            </li>
+        <% end %>
+    <% end %>
+    <%= form.submit "Submit your Information" %>
+<% end %>

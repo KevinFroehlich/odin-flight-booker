@@ -1,0 +1,31 @@
+<h1>Search for Flights:</h1>
+    <%= form_with url: flights_path, method: :get do |form| %>
+    <%= form.collection_select :departure_airport_id, Airport.all, :id, :airport_code, prompt: "Departure airport" %>
+    <%= form.collection_select :arrival_airport_id, Airport.all, :id, :airport_code, prompt: "Arrival airport" %>
+    <%= form.select :departure_date,
+      @flight_dates.map { |date| [date.strftime("%d.%m.%Y"), date] },
+      { prompt: "Select departure date" } %>
+    <%= form.select :passengers, [1,2,3,4], prompt: "Passengers"%>
+    <%= form.submit "Search flights" %>
+<% end %>
+<% if !@flights.nil? && !@flights.empty? %>
+<h1>Found Flights: </h1>
+    <%= form_with url: new_booking_path, method: :get do |form| %>
+    <%= form.hidden_field :passengers, value: @passengers %>
+        <%= form.collection_radio_buttons :flight_id, @flights, :id, :start_datetime do |b| %>
+            <div>
+                <%= b.radio_button %>
+                <%= b.label do %>
+                <%= b.object.departure_airport.airport_code %>
+                
+                <%= b.object.arrival_airport.airport_code %>
+                |
+                <%= b.object.start_datetime.strftime("%d.%m.%Y %H:%M") %>
+                <% end %>
+            </div>
+        <% end %><br><br>
+        <%= form.submit "Book this flight" %>
+    <% end %>
+<% else %>
+    <h1>No found flights</h1>
+<% end %>
