@@ -1,0 +1,16 @@
+<h1>
+    Booking Information: 
+</h1>
+Flight: 
+from: <%= @booking.flight.departure_airport.airport_code %>,
+to: <%= @booking.flight.arrival_airport.airport_code %>,
+date: <%= @booking.flight.start_datetime.strftime("%d.%m.%Y %H:%M") %>,
+duration: <%= @booking.flight.flight_duration %> mins <br><br>
+Passengers:
+<% @booking.passengers.each_with_index do |passenger, index| %>
+<br>
+#<%= index + 1 %>: <br>
+Name: <%= passenger.name %>
+eMail: <%= passenger.email %>
+<% end %><br>
+<%= link_to "Back to Flight Search", flights_path %>

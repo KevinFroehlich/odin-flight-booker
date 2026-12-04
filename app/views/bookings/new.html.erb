@@ -1,15 +1,25 @@
-<h1>Fill in your Booking Information:</h1>
+<h1>Fill in your Passenger(s) Information:</h1>
+<div>
+    Currently chosen Flight: <br>
+    from: <%= @flight.departure_airport.airport_code %>, 
+    to: <%= @flight.arrival_airport.airport_code %>, 
+    date: <%= @flight.start_datetime.strftime("%d.%m.%Y %H:%M") %>, 
+    duration: <%= @flight.flight_duration %> min, 
+</div><br>
+
 <%= form_with model:@booking do |form| %>
     <%= form.hidden_field :flight_id, value: @booking.flight_id %>
     <%= form.fields_for :booking_passengers do |bp_form| %>
         <%= bp_form.fields_for :passenger do |passenger_form| %>
             <li>
+                <%= bp_form.index + 1 %>:
                 <%= passenger_form.label :name %>
                 <%= passenger_form.text_field :name %>
 
                 <%= passenger_form.label :email %>
                 <%= passenger_form.text_field :email %>
             </li>
+            <br>
         <% end %>
     <% end %>
     <%= form.submit "Submit your Information" %>
