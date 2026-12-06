@@ -7,20 +7,42 @@
     duration: <%= @flight.flight_duration %> min, 
 </div><br>
 
-<%= form_with model:@booking do |form| %>
-    <%= form.hidden_field :flight_id, value: @booking.flight_id %>
-    <%= form.fields_for :booking_passengers do |bp_form| %>
-        <%= bp_form.fields_for :passenger do |passenger_form| %>
-            <li>
-                <%= bp_form.index + 1 %>:
-                <%= passenger_form.label :name %>
-                <%= passenger_form.text_field :name %>
+<div data-controller="hello">
+        <%= form_with model:@booking do |form| %>
+        <div data-hello-target="passengers">
+            <%= form.hidden_field :flight_id, value: @booking.flight_id %>
+            <%= form.fields_for :booking_passengers do |bp_form| %>
+                <%= bp_form.fields_for :passenger do |passenger_form| %>
+                    <li data-hello-target="psngr"">
+                        <%= passenger_form.label :name %>
+                        <%= passenger_form.text_field :name %>
+        
+                        <%= passenger_form.label :email %>
+                        <%= passenger_form.text_field :email %>
+                        <button data-action="hello#removePassForm" type="button">Remove Passenger</button>
+                    </li>
+                <% end %>
+            <% end %>
+    </div>
+    <template data-hello-target="template">
+  <%= form.fields_for :booking_passengers, BookingPassenger.new, child_index: "INDEX" do |bp_form| %>
+    <%= bp_form.fields_for :passenger, Passenger.new do |passenger_form| %>
+      <li data-hello-target="psngr">
+        <%= passenger_form.label :name %>
+        <%= passenger_form.text_field :name %>
 
-                <%= passenger_form.label :email %>
-                <%= passenger_form.text_field :email %>
-            </li>
-            <br>
-        <% end %>
+        <%= passenger_form.label :email %>
+        <%= passenger_form.text_field :email %>
+
+        <button type="button" data-action="click->hello#removePassForm">
+          Remove Passenger
+        </button>
+      </li>
     <% end %>
-    <%= form.submit "Submit your Information" %>
+  <% end %>
+</template>
+        <%= form.submit "Submit your Information" %>
 <% end %>
+<button data-action="hello#addPassForm">Add Passenger</button>
+</div>
+
