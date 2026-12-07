@@ -1,0 +1,9 @@
+<h1>Thank you for booking a flight with us, <%= @passenger.name %></h1>
+<p>
+  You have successfully booked a flight at fly-high-crash-low.com,
+  your booking information is: email: <%= @passenger.email %>.<br>Name: <%= @passenger.name%>
+</p>
+<p>
+  To log check flights on our site, just follow this link: <%= link_to 'Flights', flights_url %>.
+</p>
+<p>Thanks for booking and have a great day!</p>
